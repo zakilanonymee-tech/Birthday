@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Surprise for Syafiqah 👑</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(-45deg,#ffd6e8,#ffe6f2,#f3d9ff,#a18cd1);
+background-size:400% 400%;
+animation:gradient 12s ease infinite;
+overflow:hidden;
+text-align:center;
+}
+
+@keyframes gradient{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.container{
+margin-top:15vh;
+}
+
+#countdown{
+font-size:50px;
+color:rgb(19, 11, 11);
+font-weight:bold;
+text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+.name{
+font-size:55px;
+margin-top:20px;
+background:linear-gradient(45deg,#ff0080,#7928ca,#00c6ff);
+-webkit-background-clip:text;
+color:transparent;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 15px white;}
+to{text-shadow:0 0 35px #ff66cc;}
+}
+
+button{
+margin-top:25px;
+padding:15px 40px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:white;
+cursor:pointer;
+transition:0.4s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:gold;
+}
+
+.message{
+display:none;
+margin-top:25px;
+font-size:18px;
+color:rgb(0, 0, 0);
+animation:fade 1s ease forwards;
+line-height:1.5em;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.footer{
+margin-top:30px;
+font-size:16px;
+color:rgb(0, 0, 0);
+opacity:0.8;
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+width:30px;
+height:40px;
+border-radius:50%;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+.teddy{
+position:absolute;
+font-size:28px;
+animation:float 10s linear infinite;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="countdown"></div>
+
+<div id="surprise" style="display:none;">
+
+<div class="name">Happy Birthday Syafiqah 👑🌸</div>
+
+<button onclick="showMessage()">Open Your Special Message 💌</button>
+
+<div class="message" id="msg">
+
+💖 Happy Birthday, Syafiqah! 🌸  
+You’ve grown so beautifully, and turning 25 makes this year extra special.  
+I feel lucky to have someone as kind and wonderful as you in my life.<br><br>
+
+🌸 Selamat Hari Lahir, Syafiqah!  
+Awak semakin dewasa dan cantik, 25 tahun menjadikan tahun ini istimewa.  
+Saya bersyukur dapat mengenali awak yang istimewa ini.<br><br>
+
+🌷 عيد ميلاد سعيد يا Syafiqah!  
+لقد كبرتِ وأصبحتِ رائعة في 25 سنة، ويجعل هذا العام مميزاً جداً.  
+أنا ممتن لوجود شخص لطيف ورائع مثلك في حياتي.<br><br>
+
+✨ Stay amazing, stay bright, and enjoy every moment.
+</div>
+
+<div class="footer">
+من زكي ❤️ | Daripada Zaki ❤️ | 来自 Zaki ❤️
+</div>
+
+</div>
+</div>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+const birthday = new Date("Feb 26, 2026 17:00:00").getTime();
+const countdown = document.getElementById("countdown");
+const surprise = document.getElementById("surprise");
+const music = document.getElementById("music");
+
+const timer = setInterval(function(){
+
+const now = new Date().getTime();
+const distance = birthday - now;
+
+const hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance % (1000*60))/(1000*60));
+const seconds = Math.floor((distance % (1000*60))/1000);
+
+countdown.innerHTML = hours+"h "+minutes+"m "+seconds+"s";
+
+if(distance<0){
+clearInterval(timer);
+countdown.style.display="none";
+surprise.style.display="block";
+music.play();
+startDecorations();
+}
+
+},1000);
+
+function showMessage(){
+document.getElementById("msg").style.display="block";
+}
+
+function startDecorations(){
+
+for(let i=0;i<20;i++){
+let balloon=document.createElement("div");
+balloon.classList.add("balloon");
+balloon.style.left=Math.random()*100+"vw";
+balloon.style.background="hsl("+Math.random()*360+",100%,70%)";
+balloon.style.animationDuration=(6+Math.random()*5)+"s";
+document.body.appendChild(balloon);
+}
+
+for(let i=0;i<15;i++){
+let teddy=document.createElement("div");
+teddy.classList.add("teddy");
+teddy.innerHTML="🧸";
+teddy.style.left=Math.random()*100+"vw";
+teddy.style.bottom="-50px";
+teddy.style.animationDuration=(8+Math.random()*5)+"s";
+document.body.appendChild(teddy);
+}
+
+}
+
+</script>
+
+</body>
+</html>
